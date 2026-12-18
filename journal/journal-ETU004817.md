@@ -15,7 +15,7 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 2026-12-18 | T3 : R3 et R4 — délai de préparation et disponibilité | 3afbb8c | N1-15, N1-16, N1-17, N1-18, N1-19, N1-20, N1-21, N1-22, N1-23, N1-24 — tous conformes | ETU004831 — relecture à confirmer après consultation du commit |
-| 2026-12-18 | T5 : R5, R6 et R7 — calcul du montant ||| |
+| 2026-12-18 | T5 : R5, R6 et R7 — calcul du montant | 334d6a1 | N2-01, N2-02, N2-03, N2-04, N2-05, N2-06, N2-07, N2-08, N2-09 — tous conformes après réinitialisation de la base | ETU004831 — relecture à confirmer après consultation du commit |
 
 ## Difficultés rencontrées
 

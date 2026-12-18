@@ -94,6 +94,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Nous utilisons les entiers Ariary parce que les nombres à virgule flottante peuvent avoir une représentation approximative. En PHP, `0.1 + 0.2 == 0.3` vaut `false` : `0.1 + 0.2` n'est pas représenté exactement comme `0.3`. Dans le projet, nous utilisons donc `int`, `intdiv()` et `%`, ce qui évite les erreurs d'arrondi sur les prix et remboursements.
+2. Marquer une réservation `annulee` conserve son historique au lieu de supprimer la ligne. On perdrait notamment l'identifiant et les informations de la demande, comme le client, la période, les couverts et le montant d'origine ; on perdrait aussi les données propres à l'annulation, comme `date_annulation` et `remboursement`.
+3. Passer la date du jour en paramètre rend les règles R5, R8 et les tests indépendantes de l'horloge réelle. Premièrement, chaque jeu d'essai peut être rejoué exactement avec la même date, sans attendre que la date du serveur change. Deuxièmement, on peut tester plusieurs écarts, comme 2, 5, 7 ou 8 jours, avec les valeurs choisies dans le formulaire.

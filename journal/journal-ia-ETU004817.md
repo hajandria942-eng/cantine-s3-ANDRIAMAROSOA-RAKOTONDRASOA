@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-18 |Copilot | Examiner si les fonctions du délai de préparation et de la capacité quotidienne étaient réellement utilisées par la réservation | Gardée avec modification : l'analyse a confirmé que les fonctions existaient, mais qu'elles n'étaient pas reliées à la route | Vérification directe de `public/index.php`, de `src/ReservationRules.php` et contrôle de syntaxe PHP | 3afbb8c |
 | 2 | 2026-12-18 |Copilot | Corriger l'intégration des contrôles R3 et R4 dans l'ordre de validation | Modifiée : les appels ont été ajoutés après R2, avec un contrôle validé de la date du jour ; les types de dates ont ensuite été ajustés après les diagnostics | Tests HTTP des cas N1-15 à N1-24, tous réinitialisés avec `php bin/init-db.php` | 3afbb8c |
-| 3 | 2026-12-18 | Copilot | Demander une aide pour automatiser le calcul du montant d'une réservation à partir des données saisies | Gardée avec vérification : la réponse a été ajustée pour rester limitée au calcul du montant, avec les opérations entières prévues par l'énoncé ; aucune règle d'annulation n'a été intégrée | Tests HTTP N2-01 à N2-09 sur une base réinitialisée ; tous les montants attendus ont été obtenus ||
+| 3 | 2026-12-18 | Copilot | Demander une aide pour automatiser le calcul du montant d'une réservation à partir des données saisies | Gardée avec vérification : la réponse a été ajustée pour rester limitée au calcul du montant, avec les opérations entières prévues par l'énoncé ; aucune règle d'annulation n'a été intégrée | N2-01, N2-02, N2-03, N2-04, N2-05, N2-06, N2-07, N2-08 et N2-09 vérifiés sur une base réinitialisée ; tous les montants attendus ont été obtenus | 334d6a1 |
 
 ## Bilan personnel
 
