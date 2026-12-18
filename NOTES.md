@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur peuvent être désactivés ou contournés, et une requête peut être envoyée sans utiliser le formulaire. Le serveur doit donc vérifier lui-même les données avant de les enregistrer.
+2. Dans `ReservationRules::disponibiliteDisponible()`, la requête SQL ne compte que les réservations dont le statut est `confirmee`. Si ce filtre était oublié, les réservations annulées prendraient encore des places et Mme Hanta pourrait recevoir un refus injustifié.
+3. Un ordre fixe garantit qu’un seul message, toujours prévisible, s’affiche. Par exemple, si le nom est vide et qu’une date est invalide, les deux règles R1 et R2 échouent, mais R1 est vérifiée d’abord et son message s’affiche; aucune réservation n’est enregistrée.
 
 ### Niveau 2
 
