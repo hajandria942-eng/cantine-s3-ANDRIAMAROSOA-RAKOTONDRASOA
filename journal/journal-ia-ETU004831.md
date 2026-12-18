@@ -16,6 +16,7 @@ Une ligne par demande.
 | 1 | 2026-12-18 | Copilot | Décrire le fonctionnement de `POST /reserver` pour T1 : lire le formulaire → insérer en base → réafficher la page (pseudo-code) | Code proposé puis intégré dans `public/index.php` | `php -l public/index.php` réussi; test HTTP non effectué pour T1 | `0a7dc7e` |
 | 2 | 2026-12-18 | Copilot | Décrire R1 puis R2 pour T2 : valider dans l’ordre → refuser sans insertion ou poursuivre (pseudo-code) | Validations proposées et intégrées; messages d’erreur et conservation de la saisie ajoutés | Tests HTTP R1/R2 réussis, dont refus sans insertion et limites 40 caractères, 50 couverts et 5 jours; lint PHP réussi | `8d4d075` |
 | 3 | 2026-12-18 | Copilot | Tester les règles de réservation R1-R4 (N1-01 à N1-24) et expliquer les réponses de réflexion sur les contrôles côté serveur | 24 cas exécutés; propositions de réponses ajoutées dans `NOTES.md` | N1-01 à N1-24 réussis via HTTP; base de démonstration restaurée | À compléter après commit |
+| 4 | 2026-12-18 | Copilot | Ajouter la route `POST /annuler/@id` et appliquer les règles R8 de remboursement | Route intégrée à `public/index.php` avec refus pour réservation commencée, déjà annulée ou inconnue | N2-10 à N2-19 réussis via HTTP; cas de date invalide et double annulation également testés | À compléter après commit |
 
 ## Bilan personnel
 

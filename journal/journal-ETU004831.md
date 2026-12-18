@@ -17,6 +17,7 @@ Une ligne par tâche (ou par correction importante).
 | 2026-12-18 | T1 : route `POST /reserver` | `0a7dc7e` | Aucun jeu d'essai; syntaxe PHP vérifiée avec `php -l` | À faire |
 | 2026-12-18 | T2 : règles R1 et R2 | `8d4d075` | Tests HTTP ciblés R1/R2 (hors jeux N1 numérotés) | À faire |
 | 2026-12-18 | T4 : tests N1 et réponses niveau 1 | À compléter après commit | N1-01 à N1-24 : 24/24 réussis via HTTP | À faire |
+| 2026-12-18 | T6 : annulation R8 | À compléter après commit | N2-10 à N2-19 : 10/10 réussis via HTTP | À faire |
 
 ## Difficultés rencontrées
 
