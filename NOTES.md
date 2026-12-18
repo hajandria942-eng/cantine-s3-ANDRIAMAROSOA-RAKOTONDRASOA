@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+|ANDRIAMAROSOA Haj'Aina | | ETU004831 |hajandria942-eng |
+|RAKOTONDRASOA Rivomahefa Jessy | | ETU004817 |jessy-rak |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/hajandria942-eng/cantine-s3-ANDRIAMAROSOA-RAKOTONDRASOA
 
 ---
 

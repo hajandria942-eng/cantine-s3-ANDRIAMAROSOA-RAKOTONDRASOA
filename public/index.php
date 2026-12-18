@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\ReservationRules;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -73,8 +74,8 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
-    $dateDebutObjet = DateTimeImmutable::createFromFormat('!Y-m-d', $dateDebut);
-    $dateFinObjet = DateTimeImmutable::createFromFormat('!Y-m-d', $dateFin);
+    $dateDebutObjet = DateTime::createFromFormat('!Y-m-d', $dateDebut);
+    $dateFinObjet = DateTime::createFromFormat('!Y-m-d', $dateFin);
     if ($dateDebutObjet === false || $dateDebutObjet->format('Y-m-d') !== $dateDebut
         || $dateFinObjet === false || $dateFinObjet->format('Y-m-d') !== $dateFin
     ) {
@@ -90,6 +91,27 @@ Flight::route('POST /reserver', function () {
 
     if ($ecart + 1 > 5) {
         $afficher('R2 : la réservation ne peut pas dépasser 5 jours.', 'erreur', $saisie);
+        return;
+    }
+
+    $dateJourObjet = DateTime::createFromFormat('!Y-m-d', $dateJour);
+    if ($dateJourObjet === false || $dateJourObjet->format('Y-m-d') !== $dateJour) {
+        $afficher('R3 : la date du jour doit être valide et au format AAAA-MM-JJ.', 'erreur', $saisie);
+        return;
+    }
+
+    if (!ReservationRules::respectPrepareDeuxJours($dateJourObjet, $dateDebutObjet)) {
+        $afficher('R3 : le premier jour doit être au moins 2 jours après la date du jour.', 'erreur', $saisie);
+        return;
+    }
+
+    if (!ReservationRules::disponibiliteDisponible(
+        $pdo,
+        $dateDebutObjet,
+        $dateFinObjet,
+        (int) $couvertsTexte
+    )) {
+        $afficher('R4 : la demande dépasse la capacité disponible de 120 couverts par jour.', 'erreur', $saisie);
         return;
     }
 
@@ -111,7 +133,5 @@ Flight::route('POST /reserver', function () {
 
     $afficher('Réservation enregistrée avec succès.', 'succes', []);
 });
-
-// Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::start();
