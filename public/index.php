@@ -67,9 +67,10 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
-    $menuStmt = $pdo->prepare('SELECT 1 FROM menus WHERE code = :code');
+    $menuStmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
     $menuStmt->execute([':code' => $menu]);
-    if ($menuStmt->fetchColumn() === false) {
+    $prixMenu = $menuStmt->fetchColumn();
+    if ($prixMenu === false) {
         $afficher('R1 : le menu sélectionné n’existe pas.', 'erreur', $saisie);
         return;
     }
@@ -115,11 +116,20 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    $ecartPreparation = (int) $dateJourObjet->diff($dateDebutObjet)->format('%r%a');
+    $nombreJours = $ecart + 1;
+    $montant = ReservationRules::calculerMontant(
+        (int) $couvertsTexte,
+        $nombreJours,
+        (int) $prixMenu,
+        $ecartPreparation
+    );
+
     $stmt = $pdo->prepare(
         'INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
          VALUES
-            (:client, :menu, :couverts, :date_debut, :date_fin, 0, :statut, :date_reservation)'
+            (:client, :menu, :couverts, :date_debut, :date_fin, :montant, :statut, :date_reservation)'
     );
     $stmt->execute([
         ':client' => $client,
@@ -127,11 +137,13 @@ Flight::route('POST /reserver', function () {
         ':couverts' => (int) $couvertsTexte,
         ':date_debut' => $dateDebut,
         ':date_fin' => $dateFin,
+        ':montant' => $montant,
         ':statut' => 'confirmee',
         ':date_reservation' => $dateJour,
     ]);
 
-    $afficher('Réservation enregistrée avec succès.', 'succes', []);
+    $montantAffiche = number_format($montant, 0, '', ' ');
+    $afficher('Réservation enregistrée avec succès. Montant : ' . $montantAffiche . ' Ar.', 'succes', []);
 });
 
 Flight::start();

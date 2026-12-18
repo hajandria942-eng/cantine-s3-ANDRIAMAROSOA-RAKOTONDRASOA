@@ -50,4 +50,32 @@ final class ReservationRules
 
         return true;
     }
+
+    /**
+     * Calcule le montant R5, R6 et R7 en Ariary entiers.
+     */
+    public static function calculerMontant(
+        int $couverts,
+        int $nombreJours,
+        int $prixCouvert,
+        int $ecart
+    ): int {
+        $repas = $couverts * $nombreJours;
+        $montant = $repas * $prixCouvert;
+
+        if ($ecart >= 2 && $ecart <= 4) {
+            $montant += intdiv($montant, 10);
+        }
+
+        if ($repas >= 100) {
+            $montant -= intdiv($montant, 10);
+        }
+
+        $reste = $montant % 100;
+        if ($reste !== 0) {
+            $montant += 100 - $reste;
+        }
+
+        return $montant;
+    }
 }
