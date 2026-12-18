@@ -13,7 +13,7 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 | 2026-12-18 | Copilot | Ajouter la route `POST /reserver` pour T1 | Code proposé puis intégré dans `public/index.php` | `php -l public/index.php` réussi; test HTTP non effectué pour T1 | `0a7dc7e` |
 | 2 | | | | | | |
 
 ## Bilan personnel

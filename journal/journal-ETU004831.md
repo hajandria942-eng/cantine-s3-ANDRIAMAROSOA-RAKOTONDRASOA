@@ -14,7 +14,7 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-18 | T1 : route `POST /reserver` | `0a7dc7e` | Aucun jeu d'essai; syntaxe PHP vérifiée avec `php -l` | À faire |
 | | | | | |
 | | | | | |
 
@@ -24,4 +24,4 @@ Une ligne par tâche (ou par correction importante).
 
 ## Apprentissages
 
-(Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+Une requête PDO préparée permet de transmettre les valeurs du formulaire séparément du SQL. Après une réservation, Flight doit réafficher la page avec la liste des réservations, les menus et le message de résultat.

@@ -24,14 +24,75 @@ Flight::route('GET /', function () {
 
 Flight::route('POST /reserver', function () {
     $donnees = Flight::request()->data->getData();
-    $client = $donnees['client'] ?? '';
-    $menu = $donnees['menu'] ?? '';
-    $couverts = $donnees['couverts'] ?? '';
-    $dateDebut = $donnees['date_debut'] ?? '';
-    $dateFin = $donnees['date_fin'] ?? '';
-    $dateJour = $donnees['date_jour'] ?? '2026-03-02';
+    $clientSaisi = is_string($donnees['client'] ?? null) ? $donnees['client'] : '';
+    $menu = is_string($donnees['menu'] ?? null) ? $donnees['menu'] : '';
+    $couvertsSaisis = is_string($donnees['couverts'] ?? null) ? $donnees['couverts'] : '';
+    $dateDebut = is_string($donnees['date_debut'] ?? null) ? $donnees['date_debut'] : '';
+    $dateFin = is_string($donnees['date_fin'] ?? null) ? $donnees['date_fin'] : '';
+    $dateJour = is_string($donnees['date_jour'] ?? null) ? $donnees['date_jour'] : '2026-03-02';
+    $client = trim($clientSaisi);
+    $couvertsTexte = trim($couvertsSaisis);
 
     $pdo = Database::connexion();
+    $afficher = static function (string $message, string $type, array $saisie) use ($pdo, $dateJour): void {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => $message,
+            'type' => $type,
+            'saisie' => $saisie,
+            'dateJour' => $dateJour,
+        ]);
+    };
+
+    $saisie = [
+        'client' => $clientSaisi,
+        'menu' => $menu,
+        'couverts' => $couvertsSaisis,
+        'date_debut' => $dateDebut,
+        'date_fin' => $dateFin,
+    ];
+
+    if ($client === '' || mb_strlen($client, 'UTF-8') > 40) {
+        $afficher('R1 : le nom du client doit contenir de 1 à 40 caractères.', 'erreur', $saisie);
+        return;
+    }
+
+    if (preg_match('/\A[0-9]+\z/', $couvertsTexte) !== 1
+        || (int) $couvertsTexte < 1
+        || (int) $couvertsTexte > 50
+    ) {
+        $afficher('R1 : le nombre de couverts doit être un entier de 1 à 50.', 'erreur', $saisie);
+        return;
+    }
+
+    $menuStmt = $pdo->prepare('SELECT 1 FROM menus WHERE code = :code');
+    $menuStmt->execute([':code' => $menu]);
+    if ($menuStmt->fetchColumn() === false) {
+        $afficher('R1 : le menu sélectionné n’existe pas.', 'erreur', $saisie);
+        return;
+    }
+
+    $dateDebutObjet = DateTimeImmutable::createFromFormat('!Y-m-d', $dateDebut);
+    $dateFinObjet = DateTimeImmutable::createFromFormat('!Y-m-d', $dateFin);
+    if ($dateDebutObjet === false || $dateDebutObjet->format('Y-m-d') !== $dateDebut
+        || $dateFinObjet === false || $dateFinObjet->format('Y-m-d') !== $dateFin
+    ) {
+        $afficher('R2 : les dates doivent être valides et au format AAAA-MM-JJ.', 'erreur', $saisie);
+        return;
+    }
+
+    $ecart = (int) $dateDebutObjet->diff($dateFinObjet)->format('%r%a');
+    if ($ecart < 0) {
+        $afficher('R2 : la date de fin ne peut pas précéder la date de début.', 'erreur', $saisie);
+        return;
+    }
+
+    if ($ecart + 1 > 5) {
+        $afficher('R2 : la réservation ne peut pas dépasser 5 jours.', 'erreur', $saisie);
+        return;
+    }
+
     $stmt = $pdo->prepare(
         'INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
@@ -41,21 +102,14 @@ Flight::route('POST /reserver', function () {
     $stmt->execute([
         ':client' => $client,
         ':menu' => $menu,
-        ':couverts' => $couverts,
+        ':couverts' => (int) $couvertsTexte,
         ':date_debut' => $dateDebut,
         ':date_fin' => $dateFin,
         ':statut' => 'confirmee',
         ':date_reservation' => $dateJour,
     ]);
 
-    Flight::render('accueil', [
-        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
-        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' => 'Réservation enregistrée avec succès.',
-        'type' => 'succes',
-        'saisie' => [],
-        'dateJour' => $dateJour,
-    ]);
+    $afficher('Réservation enregistrée avec succès.', 'succes', []);
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
